@@ -1,0 +1,39 @@
+---
+- name: Demo playbook for containers
+  hosts: all
+  gather_facts: no
+  tasks:
+
+    - name: Install httpd
+      package:
+        name: httpd
+        state: latest
+
+    - name: Start Apache in foreground
+      shell: /usr/sbin/httpd -DFOREGROUND &
+
+    - name: Create webcontent
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Open firewall ports
+      firewalld:
+        port: 80/tcp
+        permanent: true
+        state: enabled
+
+    - name: Check webcontent 200 status code
+      uri:
+        url: http://localhost:{{ web_port }}
+        return_content: true
+      register: response
+      delegate_to: localhost
+
+    - name: Debug response
+      debug:
+        var: response.content
+
