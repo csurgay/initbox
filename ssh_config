@@ -31,7 +31,6 @@
 #   AddressFamily any
 #   ConnectTimeout 0
 #   StrictHostKeyChecking ask
-   StrictHostKeyChecking no
 #   IdentityFile ~/.ssh/id_rsa
 #   IdentityFile ~/.ssh/id_dsa
 #   IdentityFile ~/.ssh/id_ecdsa
@@ -53,4 +52,3 @@
 #  file under  /etc/ssh/ssh_config.d/  which will be automatically
 # included below. For more information, see manual page for
 #  update-crypto-policies(8)  and  ssh_config(5).
-Include /etc/ssh/ssh_config.d/*.conf
